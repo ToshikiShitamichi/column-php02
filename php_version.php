@@ -14,14 +14,16 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $sortType = $_GET['sortType'] ?? '';
 if ($sortType !== '') {
   if ($sortType == 'priority') {
-    // ---------- ① ここから ----------
+    // --------------------------------------------------
+    // ① 優先度の小さい順に並び替えるSQLにする
+    // --------------------------------------------------
     $sql = 'SELECT id, title, priority, created_at FROM tasks';
-    // ---------- ① ここまで ----------
   }
   if ($sortType == 'created_at') {
-    // ---------- ① ここから ----------
+    // --------------------------------------------------
+    // ② 作成日の古い順に並び替えるSQLにする
+    // --------------------------------------------------
     $sql = 'SELECT id, title, priority, created_at FROM tasks';
-    // ---------- ① ここまで ----------
   }
   $stmt = $pdo->prepare($sql);
   $stmt->execute();
@@ -31,11 +33,12 @@ if ($sortType !== '') {
 // 絞り込み
 $keyword = $_GET['keyword'] ?? '';
 if ($keyword !== '') {
-  // ---------- ② ここから ----------
+  // --------------------------------------------------
+  // ③ タイトルにキーワードを含むものだけを取り出すSQLにし、:keyword に値を入れる
+  // --------------------------------------------------
   $sql = 'SELECT id, title, priority, created_at FROM tasks';
   $stmt = $pdo->prepare($sql);
   // $stmt->bindValue(':keyword', '%' . $keyword . '%', PDO::PARAM_STR);
-  // ---------- ② ここまで ----------
   $stmt->execute();
   $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
