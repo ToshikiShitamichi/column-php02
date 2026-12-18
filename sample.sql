@@ -1,12 +1,12 @@
--- サンプル用のDB・テーブル（クラスの環境に合わせて名前は読み替えてください）
 CREATE DATABASE IF NOT EXISTS p2p_sample CHARACTER SET utf8mb4;
 USE p2p_sample;
 
-CREATE TABLE IF NOT EXISTS tasks (
+DROP TABLE IF EXISTS tasks;
+CREATE TABLE tasks (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  title VARCHAR(255) NOT NULL,   -- 文字（絞り込みの対象）
-  priority INT NOT NULL,         -- 数値（並び替えの対象）
-  created_at DATE NOT NULL       -- 日付（並び替えの対象）
+  title VARCHAR(255) NOT NULL,
+  priority INT NOT NULL,
+  created_at DATE NOT NULL
 );
 
 INSERT INTO tasks (title, priority, created_at) VALUES

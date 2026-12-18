@@ -4,7 +4,7 @@ $user = 'root';
 $pwd  = '';
 $pdo  = new PDO($dbn, $user, $pwd);
 
-// ★ここでは「全件」だけ取得する（並び替え・絞り込みは SQL では行わない）
+// ここでは「全件」だけ取得する（並び替え・絞り込みは SQL では行わない）
 $sql = 'SELECT id, title, priority, created_at FROM tasks';
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
@@ -56,7 +56,9 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
       // 絞り込み（ボタンで実行）
       $('#filterBtn').on('click', function() {
         const keyword = $('#keyword').val();
-        const list = data.filter(row => row.title.includes(keyword));
+        // ---------- ① ここから ----------
+        const list = data;
+        // ---------- ① ここまで ----------
 
         let html = '';
         list.forEach(row => {
@@ -67,7 +69,9 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
       // 優先度で並び替え（ボタンで実行）
       $('#sortPriority').on('click', function() {
-        const list = [...data].sort((a, b) => a.priority - b.priority);
+        // ---------- ② ここから ----------
+        const list = [...data];
+        // ---------- ② ここまで ----------
 
         let html = '';
         list.forEach(row => {
@@ -78,7 +82,9 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
       // 作成日で並び替え（ボタンで実行）
       $('#sortCreated').on('click', function() {
-        const list = [...data].sort((a, b) => a.created_at.localeCompare(b.created_at));
+        // ---------- ③ ここから ----------
+        const list = [...data];
+        // ---------- ③ ここまで ----------
 
         let html = '';
         list.forEach(row => {

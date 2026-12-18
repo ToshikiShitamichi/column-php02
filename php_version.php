@@ -14,10 +14,14 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $sortType = $_GET['sortType'] ?? '';
 if ($sortType !== '') {
   if ($sortType == 'priority') {
-    $sql = 'SELECT id, title, priority, created_at FROM tasks ORDER BY priority';
+    // ---------- ① ここから ----------
+    $sql = 'SELECT id, title, priority, created_at FROM tasks';
+    // ---------- ① ここまで ----------
   }
   if ($sortType == 'created_at') {
-    $sql = 'SELECT id, title, priority, created_at FROM tasks ORDER BY created_at';
+    // ---------- ① ここから ----------
+    $sql = 'SELECT id, title, priority, created_at FROM tasks';
+    // ---------- ① ここまで ----------
   }
   $stmt = $pdo->prepare($sql);
   $stmt->execute();
@@ -27,9 +31,11 @@ if ($sortType !== '') {
 // 絞り込み
 $keyword = $_GET['keyword'] ?? '';
 if ($keyword !== '') {
-  $sql = 'SELECT id, title, priority, created_at FROM tasks WHERE title LIKE :keyword';
+  // ---------- ② ここから ----------
+  $sql = 'SELECT id, title, priority, created_at FROM tasks';
   $stmt = $pdo->prepare($sql);
-  $stmt->bindValue(':keyword', '%' . $keyword . '%', PDO::PARAM_STR);
+  // $stmt->bindValue(':keyword', '%' . $keyword . '%', PDO::PARAM_STR);
+  // ---------- ② ここまで ----------
   $stmt->execute();
   $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
