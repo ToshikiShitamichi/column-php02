@@ -1,8 +1,5 @@
 <?php
-$dbn  = 'mysql:dbname=p2p_sample;charset=utf8mb4;port=3306;host=localhost';
-$user = 'root';
-$pwd  = '';
-$pdo  = new PDO($dbn, $user, $pwd);
+require_once 'db.php';
 
 // ここでは「全件」だけ取得する（並び替え・絞り込みは SQL では行わない）
 $sql = 'SELECT id, title, priority, created_at FROM tasks';
@@ -56,10 +53,7 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
       // 絞り込み（ボタンで実行）
       $('#filterBtn').on('click', function() {
         const keyword = $('#keyword').val();
-        // --------------------------------------------------
-        // ① タイトルにキーワードを含むものだけを集める
-        // --------------------------------------------------
-        const list = data;
+        const list = data.filter(row => row.title.includes(keyword));
 
         let html = '';
         list.forEach(row => {
@@ -70,10 +64,7 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
       // 優先度で並び替え（ボタンで実行）
       $('#sortPriority').on('click', function() {
-        // --------------------------------------------------
-        // ② 優先度の小さい順に並び替える
-        // --------------------------------------------------
-        const list = [...data];
+        const list = [...data].sort((a, b) => a.priority - b.priority);
 
         let html = '';
         list.forEach(row => {
@@ -84,10 +75,7 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
       // 作成日で並び替え（ボタンで実行）
       $('#sortCreated').on('click', function() {
-        // --------------------------------------------------
-        // ③ 作成日の古い順に並び替える
-        // --------------------------------------------------
-        const list = [...data];
+        const list = [...data].sort((a, b) => a.created_at.localeCompare(b.created_at));
 
         let html = '';
         list.forEach(row => {

@@ -1,8 +1,5 @@
 <?php
-$dbn  = 'mysql:dbname=p2p_sample;charset=utf8mb4;port=3306;host=localhost';
-$user = 'root';
-$pwd  = '';
-$pdo  = new PDO($dbn, $user, $pwd);
+require_once 'db.php';
 
 // まず全件取得（初期表示）
 $sql = 'SELECT id, title, priority, created_at FROM tasks';
